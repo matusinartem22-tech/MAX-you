@@ -1,0 +1,83 @@
+/* MAX YOU — Glass / Dark / Violet accent
+ * Design tokens and reusable styles for the MAX YOU prototype.
+ * This is a theme layer for web-based prototype screens, not an APK patch.
+ */
+:root {
+  color-scheme: dark;
+  --my-bg: #090812;
+  --my-bg-elevated: #111020;
+  --my-glass: rgba(30, 25, 52, .58);
+  --my-glass-strong: rgba(38, 31, 66, .76);
+  --my-glass-border: rgba(190, 166, 255, .18);
+  --my-text: #f7f4ff;
+  --my-text-muted: #aaa3c0;
+  --my-accent: #a78bfa;
+  --my-accent-strong: #8b5cf6;
+  --my-accent-soft: rgba(167, 139, 250, .16);
+  --my-accent-glow: rgba(139, 92, 246, .32);
+  --my-success: #63d6ad;
+  --my-danger: #ff718e;
+  --my-radius-lg: 22px;
+  --my-radius-md: 16px;
+  --my-blur: 22px;
+  --my-shadow: 0 16px 48px rgba(0, 0, 0, .34);
+}
+html, body {
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(124, 77, 255, .19), transparent 42%),
+    radial-gradient(ellipse at 100% 80%, rgba(91, 62, 176, .15), transparent 38%),
+    var(--my-bg);
+  color: var(--my-text);
+}
+.my-glass {
+  background: var(--my-glass);
+  border: 1px solid var(--my-glass-border);
+  border-radius: var(--my-radius-lg);
+  box-shadow: var(--my-shadow);
+  -webkit-backdrop-filter: blur(var(--my-blur)) saturate(145%);
+  backdrop-filter: blur(var(--my-blur)) saturate(145%);
+}
+.my-glass-strong {
+  background: var(--my-glass-strong);
+  border: 1px solid var(--my-glass-border);
+  border-radius: var(--my-radius-lg);
+  -webkit-backdrop-filter: blur(var(--my-blur)) saturate(150%);
+  backdrop-filter: blur(var(--my-blur)) saturate(150%);
+}
+.my-accent, .my-link { color: var(--my-accent); }
+.my-button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--my-accent-strong), #6d4bd6);
+  border: 1px solid rgba(220, 207, 255, .22);
+  border-radius: 999px;
+  box-shadow: 0 8px 26px var(--my-accent-glow);
+}
+.my-button:focus-visible, .my-link:focus-visible {
+  outline: 2px solid var(--my-accent);
+  outline-offset: 3px;
+}
+.my-chip {
+  color: #d8ccff;
+  background: var(--my-accent-soft);
+  border: 1px solid rgba(167, 139, 250, .22);
+  border-radius: 999px;
+}
+.my-chat-bubble-out {
+  color: #fff;
+  background: linear-gradient(145deg, rgba(139, 92, 246, .92), rgba(103, 72, 196, .88));
+  border: 1px solid rgba(220, 207, 255, .2);
+  border-radius: 20px 20px 6px 20px;
+}
+.my-chat-bubble-in {
+  color: var(--my-text);
+  background: rgba(255, 255, 255, .075);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 20px 20px 20px 6px;
+}
+.my-divider { border-color: rgba(190, 166, 255, .12); }
+.my-muted { color: var(--my-text-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .my-button { transition: transform .18s ease, box-shadow .18s ease; }
+  .my-button:active { transform: scale(.98); }
+}
